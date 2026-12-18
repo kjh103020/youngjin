@@ -2,137 +2,76 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="영진기계 - 농업의 내일을 만드는 농기계 전문기업. Agricultural machinery solutions by Youngjin Machinery.">
-  <meta name="theme-color" content="#173d32">
-  <title>영진기계 | YOUNGJIN MACHINERY</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>영진기계 제품 카탈로그</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="topline"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="영진기계 홈">
-      <span class="brand-mark">YJ</span>
-      <span class="brand-name"><strong>YOUNGJIN</strong><small>MACHINERY</small></span>
-    </a>
-    <nav class="main-nav" id="mainNav">
-      <a href="#company" data-ko="회사소개" data-en="Company">회사소개</a>
-      <a href="#products" data-ko="제품소개" data-en="Products">제품소개</a>
-      <a href="#technology" data-ko="기술·현장" data-en="Technology">기술·현장</a>
-      <a href="#resources" data-ko="자료실" data-en="Resources">자료실</a>
-      <a href="#contact" data-ko="문의하기" data-en="Contact">문의하기</a>
-    </nav>
-    <div class="header-actions">
-      <button class="lang-switch" id="langSwitch" type="button" aria-label="Switch language">EN</button>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기"><span></span><span></span></button>
+  <header>
+    <div class="w">
+      <h1>영진기계 제품 카탈로그</h1>
+      <nav>
+        <a href="#products" data-k="products" class="on">1 전체 제품</a>
+        <a href="#match" data-k="match">2 스펙으로 찾기</a>
+        <a href="#parts" data-k="parts">3 구조도·부품</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-grid"></div>
-      <div class="hero-content">
-        <p class="eyebrow" data-ko="농업의 내일을 만드는 기술" data-en="ENGINEERING A BETTER TOMORROW FOR AGRICULTURE">농업의 내일을 만드는 기술</p>
-        <h1 data-ko="현장을 이해하는 기술,<br>농업의 가치를 높이다." data-en="Built Around the Field.<br>Advancing Agriculture.">현장을 이해하는 기술,<br>농업의 가치를 높이다.</h1>
-        <p class="hero-copy" data-ko="영진기계는 농업 현장의 변화와 요구를 바탕으로 더 나은 작업 환경과 효율적인 농작업 솔루션을 만들어갑니다." data-en="Youngjin Machinery develops practical agricultural solutions shaped by the changing needs of farmers and the field.">영진기계는 농업 현장의 변화와 요구를 바탕으로 더 나은 작업 환경과 효율적인 농작업 솔루션을 만들어갑니다.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#products" data-ko="제품 살펴보기" data-en="Explore Products">제품 살펴보기 <span>↗</span></a>
-          <a class="btn btn-ghost" href="#company" data-ko="영진기계 알아보기" data-en="About Youngjin">영진기계 알아보기</a>
+  <main class="w">
+    <!-- 1. 전체 제품 -->
+    <section class="v" id="v-products">
+      <h2>전체 제품</h2>
+      <div class="bar">
+        <input id="s" type="search" placeholder="제품명·모델명 검색 (예: GH, 195)" aria-label="검색">
+        <span id="cats" class="bar"></span>
+      </div>
+      <div id="list" class="grid"></div>
+      <p class="sub">사양은 2026년 카탈로그, 부품 리스트는 2026-03-23 파일 기준입니다. 카드를 누르면 상세 사양 및 구조도·부품 목록으로 들어갑니다.</p>
+    </section>
+
+    <!-- 2. 스펙으로 찾기 -->
+    <section class="v" id="v-match" hidden>
+      <h2>스펙으로 찾기</h2>
+      <p class="sub">고객이 쓰는 제품이나 트랙터의 스펙 중 아는 것만 입력하세요. 작업폭은 ±5cm, 무게는 ±10%까지 비슷한 모델로 보여드려요.</p>
+      <div class="form" id="form">
+        <div>
+          <label for="f-cat">작업기 분류</label>
+          <select id="f-cat"><option value="">전체</option></select>
+        </div>
+        <div>
+          <label for="f-hp">트랙터 마력 (PS)</label>
+          <input id="f-hp" type="number" placeholder="예: 70">
+        </div>
+        <div>
+          <label for="f-w">작업폭 (cm)</label>
+          <input id="f-w" type="number" placeholder="예: 210">
+        </div>
+        <div>
+          <label for="f-kg">무게 (kg)</label>
+          <input id="f-kg" type="number" placeholder="예: 600">
         </div>
       </div>
-      <div class="hero-visual" aria-label="농기계 및 농업 현장 이미지 영역">
-        <div class="visual-label"><span class="live-dot"></span><span data-ko="농업 현장 중심의 설계" data-en="Designed for real field conditions">농업 현장 중심의 설계</span></div>
-        <div class="visual-caption"><b>YOUNGJIN</b><span data-ko="농기계 작업기의 새로운 기준" data-en="A practical standard in agricultural implements">농기계 작업기의 새로운 기준</span></div>
-        <div class="visual-number">01 <i>/ 05</i></div>
-        <div class="visual-placeholder"><span>FIELD<br>INNOVATION</span></div>
-      </div>
-      <div class="hero-bottom"><span>YOUNGJIN MACHINERY CO., LTD.</span><span data-ko="신뢰를 쌓고, 기술을 이어갑니다." data-en="Built on trust. Driven by engineering.">신뢰를 쌓고, 기술을 이어갑니다.</span></div>
+      <div id="out"></div>
     </section>
 
-    <section class="intro section-wrap" id="company">
-      <div class="section-kicker"><span>01</span><span data-ko="ABOUT YOUNGJIN" data-en="ABOUT YOUNGJIN">ABOUT YOUNGJIN</span></div>
-      <div class="intro-layout">
-        <h2 data-ko="농업의 변화와 함께<br><em>성장해 온 제조기업</em>" data-en="A machinery manufacturer<br><em>growing with agriculture.</em>">농업의 변화와 함께<br><em>성장해 온 제조기업</em></h2>
-        <div class="intro-text">
-          <p data-ko="영진기계는 농업 현장에서 필요한 작업기를 연구하고 제조하는 농기계 전문기업입니다. 축적된 제조 경험과 현장 중심의 기술 개발을 바탕으로 농업인의 작업 효율과 편의성을 높이는 제품을 만들어갑니다." data-en="Youngjin Machinery is a specialist manufacturer of agricultural implements. Combining manufacturing experience with field-driven development, we create products that help improve working efficiency and convenience for farmers.">영진기계는 농업 현장에서 필요한 작업기를 연구하고 제조하는 농기계 전문기업입니다. 축적된 제조 경험과 현장 중심의 기술 개발을 바탕으로 농업인의 작업 효율과 편의성을 높이는 제품을 만들어갑니다.</p>
-          <a class="text-link" href="#contact" data-ko="회사 및 사업 문의" data-en="Company enquiries">회사 및 사업 문의 <span>↗</span></a>
-        </div>
-      </div>
-      <div class="value-strip">
-        <div><strong>FIELD</strong><span data-ko="현장 중심" data-en="Field-focused">현장 중심</span></div>
-        <div><strong>QUALITY</strong><span data-ko="품질 우선" data-en="Quality first">품질 우선</span></div>
-        <div><strong>PARTNERSHIP</strong><span data-ko="고객과 동반성장" data-en="Growing together">고객과 동반성장</span></div>
-      </div>
+    <!-- 3. 구조도·부품 -->
+    <section class="v" id="v-parts" hidden>
+      <h2>구조도·부품</h2>
+      <label for="gq">부품번호·부품명으로 전체 검색</label>
+      <input id="gq" type="search" placeholder="예: 1731-500020, 오일시일, 베벨기어">
+      <div id="gr" style="margin-top:14px;"></div>
+      <p class="sub" style="margin-top:20px;">또는 아래에서 제품을 눌러 구조도를 확인하세요.</p>
+      <div id="pk" class="grid"></div>
     </section>
 
-    <section class="products section-wrap" id="products">
-      <div class="section-heading">
-        <div class="section-kicker"><span>02</span><span data-ko="OUR PRODUCTS" data-en="OUR PRODUCTS">OUR PRODUCTS</span></div>
-        <div class="heading-row">
-          <h2 data-ko="농업 현장에 필요한<br><em>다양한 작업 솔루션</em>" data-en="Implements for the<br><em>work that matters.</em>">농업 현장에 필요한<br><em>다양한 작업 솔루션</em></h2>
-          <p data-ko="논·밭 작업부터 특수 작업까지.<br>작업 환경과 목적에 맞는 제품을 확인해 보세요." data-en="From paddy and field work to specialized applications. Find the right implement for your operation.">논·밭 작업부터 특수 작업까지.<br>작업 환경과 목적에 맞는 제품을 확인해 보세요.</p>
-        </div>
-      </div>
-      <div class="product-grid">
-        <article class="product-card">
-          <div class="product-art art-rotary"><span>01 / SOIL PREPARATION</span><b>ROTARY<br>SERIES</b><i>제품 이미지 삽입 영역</i></div>
-          <div class="product-info"><div><h3 data-ko="로타리" data-en="Rotary Tillers">로타리</h3><p data-ko="다양한 경운 환경에 대응하는 토양 작업기" data-en="Soil preparation implements for varied field conditions.">다양한 경운 환경에 대응하는 토양 작업기</p></div><a href="#contact" aria-label="로타리 문의">↗</a></div>
-        </article>
-        <article class="product-card">
-          <div class="product-art art-level"><span>02 / PADDY FIELD</span><b>LAND<br>LEVELER</b><i>제품 이미지 삽입 영역</i></div>
-          <div class="product-info"><div><h3 data-ko="무논정지기·논두렁조성기" data-en="Paddy Field Implements">무논정지기·논두렁조성기</h3><p data-ko="논 정지 및 논두렁 작업을 위한 전문 작업기" data-en="Specialized implements for paddy leveling and bund shaping.">논 정지 및 논두렁 작업을 위한 전문 작업기</p></div><a href="#contact" aria-label="제품 문의">↗</a></div>
-        </article>
-        <article class="product-card">
-          <div class="product-art art-plow"><span>03 / PLOWING</span><b>PLOW<br>SERIES</b><i>제품 이미지 삽입 영역</i></div>
-          <div class="product-info"><div><h3 data-ko="쟁기" data-en="Plows">쟁기</h3><p data-ko="작업 목적과 토양 조건을 고려한 경운 솔루션" data-en="Plowing solutions designed for soil and operating conditions.">작업 목적과 토양 조건을 고려한 경운 솔루션</p></div><a href="#contact" aria-label="쟁기 문의">↗</a></div>
-        </article>
-        <article class="product-card">
-          <div class="product-art art-special"><span>04 / SPECIAL PURPOSE</span><b>SPECIAL<br>IMPLEMENTS</b><i>제품 이미지 삽입 영역</i></div>
-          <div class="product-info"><div><h3 data-ko="특수 작업기" data-en="Special Implements">특수 작업기</h3><p data-ko="작업 효율을 높이는 다양한 목적형 작업기" data-en="Purpose-built implements to support efficient operations.">작업 효율을 높이는 다양한 목적형 작업기</p></div><a href="#contact" aria-label="특수 작업기 문의">↗</a></div>
-        </article>
-      </div>
-      <p class="notice" data-ko="※ 제품 사진과 세부 제원은 실제 제품 자료 확인 후 교체·보완하는 영역입니다." data-en="Note: Product images and specifications will be finalized using verified product materials.">※ 제품 사진과 세부 제원은 실제 제품 자료 확인 후 교체·보완하는 영역입니다.</p>
-    </section>
-
-    <section class="technology" id="technology">
-      <div class="tech-image"><div class="tech-stamp">YJ<br><small>FIELD<br>TESTED</small></div></div>
-      <div class="tech-content">
-        <div class="section-kicker light"><span>03</span><span data-ko="TECHNOLOGY & FIELD" data-en="TECHNOLOGY & FIELD">TECHNOLOGY & FIELD</span></div>
-        <h2 data-ko="제품은 현장에서<br>답을 찾습니다." data-en="Real answers<br>come from the field.">제품은 현장에서<br>답을 찾습니다.</h2>
-        <p data-ko="농업 환경과 작업자의 목소리를 제품 개발과 개선에 반영합니다. 실제 작업 사례와 제품 활용 정보를 통해 영진기계의 기술을 확인해 보세요." data-en="We bring field conditions and operator feedback into product development. Explore practical applications and see our approach to agricultural machinery.">농업 환경과 작업자의 목소리를 제품 개발과 개선에 반영합니다. 실제 작업 사례와 제품 활용 정보를 통해 영진기계의 기술을 확인해 보세요.</p>
-        <a class="btn btn-light" href="#resources" data-ko="자료 및 콘텐츠 보기" data-en="Explore resources">자료 및 콘텐츠 보기 <span>↗</span></a>
-      </div>
-    </section>
-
-    <section class="resources section-wrap" id="resources">
-      <div class="section-kicker"><span>04</span><span data-ko="RESOURCES" data-en="RESOURCES">RESOURCES</span></div>
-      <div class="resource-row">
-        <div><h2 data-ko="필요한 정보를<br><em>한곳에서 확인하세요.</em>" data-en="The information<br><em>you need, in one place.</em>">필요한 정보를<br><em>한곳에서 확인하세요.</em></h2><p data-ko="제품 카탈로그와 기술 자료를 제공하는 공간입니다." data-en="A place for product catalogues and technical information.">제품 카탈로그와 기술 자료를 제공하는 공간입니다.</p></div>
-        <div class="resource-list">
-          <a href="#contact"><span>01</span><b data-ko="제품 카탈로그" data-en="Product Catalogue">제품 카탈로그</b><small data-ko="준비 중" data-en="Coming soon">준비 중</small><i>↗</i></a>
-          <a href="#contact"><span>02</span><b data-ko="제품별 제원표" data-en="Product Specifications">제품별 제원표</b><small data-ko="준비 중" data-en="Coming soon">준비 중</small><i>↗</i></a>
-          <a href="#contact"><span>03</span><b data-ko="사용 및 관리 안내" data-en="Operation & Maintenance">사용 및 관리 안내</b><small data-ko="준비 중" data-en="Coming soon">준비 중</small><i>↗</i></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="contact-inner">
-        <div class="section-kicker light"><span>05</span><span data-ko="CONTACT" data-en="CONTACT">CONTACT</span></div>
-        <h2 data-ko="영진기계와<br>함께 시작해 보세요." data-en="Let's move agriculture<br>forward together.">영진기계와<br>함께 시작해 보세요.</h2>
-        <p data-ko="제품 및 수출 관련 문의를 기다립니다." data-en="Contact us for product information and export enquiries.">제품 및 수출 관련 문의를 기다립니다.</p>
-        <a class="btn btn-light" href="mailto:CONTACT_EMAIL_HERE" data-ko="이메일 문의하기" data-en="Email us">이메일 문의하기 <span>↗</span></a>
-        <small class="contact-note" data-ko="※ 공개 전 회사 공식 이메일·전화번호·주소를 입력해야 합니다." data-en="Please add the official company email, phone number and address before launch.">※ 공개 전 회사 공식 이메일·전화번호·주소를 입력해야 합니다.</small>
-      </div>
-      <div class="contact-side">YOUNGJIN<br>MACHINERY</div>
-    </section>
+    <!-- 4. 상세 보기 -->
+    <section class="v" id="v-detail" hidden></section>
   </main>
 
-  <footer class="site-footer">
-    <a class="brand brand-footer" href="#home"><span class="brand-mark">YJ</span><span class="brand-name"><strong>YOUNGJIN</strong><small>MACHINERY</small></span></a>
-    <div class="footer-copy"><b>YOUNGJIN MACHINERY CO., LTD.</b><span data-ko="대한민국 농기계 전문 제조기업" data-en="Agricultural machinery manufacturer, Republic of Korea">대한민국 농기계 전문 제조기업</span><small>© <span id="year"></span> YOUNGJIN MACHINERY. ALL RIGHTS RESERVED.</small></div>
-    <a class="back-top" href="#home">BACK TO TOP ↑</a>
-  </footer>
-  <script src="script.js"></script>
+  <div id="zv" hidden></div>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
